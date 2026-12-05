@@ -1,0 +1,21 @@
+{
+  "name": "tu-fragancia-hs",
+  "version": "1.0.0",
+  "description": "Tu Fragancia HS — Catálogo de Perfumes",
+  "main": "app.js",
+  "scripts": {
+    "dev": "npx serve .",
+    "build": "echo 'No build step needed for static site'",
+    "lint": "echo 'No linter configured yet'"
+  },
+  "keywords": [
+    "perfumes",
+    "fragrance",
+    "catalog"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
+  }
+}
