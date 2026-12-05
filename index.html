@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tu Fragancia HS — Catálogo de Perfumes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <img src="img/logo-hs.png" alt="Logo Tu Fragancia HS" class="logo-marca">
+        <h1>Tu Fragancia HS</h1>
+        <p id="contador-productos">Cargando fragancias...</p>
+        <div class="controles">
+            <input type="text" id="buscador" placeholder="Buscar perfume o marca...">
+            <select id="filtro-marca">
+                <option value="todas">Todas las marcas</option>
+            </select>
+        </div>
+    </header>
+
+    <main id="contenedor-perfumes" class="grid-catalogo"></main>
+
+    <!-- Ventana emergente (Modal) del perfume -->
+    <div id="modal-perfume" class="modal-overlay" aria-hidden="true">
+        <div class="modal-contenido" role="dialog" aria-modal="true">
+            <button id="cerrar-modal" class="btn-cerrar" aria-label="Cerrar">&times;</button>
+            <div class="modal-cuerpo">
+                <div class="modal-imagen-wrap">
+                    <img id="modal-img" src="" alt="">
+                </div>
+                <div class="modal-detalles">
+                    <span id="modal-marca" class="marca"></span>
+                    <h2 id="modal-nombre"></h2>
+                    <div id="modal-precio" class="precio"></div>
+
+                    <ul class="modal-ficha">
+                        <li><strong>Marca:</strong> <span id="ficha-marca"></span></li>
+                        <li><strong>Presentación:</strong> <span id="ficha-presentacion"></span></li>
+                        <li><strong>Disponibilidad:</strong> <span class="badge-stock">Disponible bajo consulta</span></li>
+                    </ul>
+
+                    <div class="modal-acciones">
+                        <a id="btn-wa-pedir" href="#" target="_blank" class="btn-whatsapp">Pedir por WhatsApp</a>
+                        <a id="btn-wa-info" href="#" target="_blank" class="btn-info-wa">Solicitar información por WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

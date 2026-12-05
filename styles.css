@@ -1,0 +1,329 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+}
+
+body {
+    background: linear-gradient(180deg, #fdfaf4 0%, #f5efe3 100%);
+    color: #1c2434;
+    min-height: 100vh;
+    padding: 24px 20px 48px;
+}
+
+header {
+    text-align: center;
+    max-width: 920px;
+    margin: 0 auto 36px;
+}
+
+.logo-marca {
+    width: 132px;
+    height: 132px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #c59b27;
+    box-shadow: 0 10px 25px rgba(197, 155, 39, 0.22);
+    margin: 0 auto 14px;
+    display: block;
+    background-color: #ffffff;
+}
+
+header h1 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    color: #182235;
+    font-size: clamp(2.3rem, 5vw, 3.2rem);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+}
+
+header p {
+    color: #8c6a14;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.4px;
+    margin-bottom: 22px;
+}
+
+.controles {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+#buscador,
+#filtro-marca {
+    padding: 12px 18px;
+    border-radius: 30px;
+    border: 1.5px solid #dfd3b8;
+    background: #ffffff;
+    color: #1c2434;
+    font-size: 0.95rem;
+    font-weight: 500;
+    outline: none;
+    box-shadow: 0 4px 14px rgba(28, 36, 52, 0.05);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#buscador {
+    width: 100%;
+    max-width: 390px;
+}
+
+#filtro-marca {
+    min-width: 230px;
+    cursor: pointer;
+    border-color: #c59b27;
+}
+
+#buscador:focus,
+#filtro-marca:focus {
+    border-color: #b58918;
+    box-shadow: 0 0 0 3px rgba(197, 155, 39, 0.18);
+}
+
+.grid-catalogo {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+    gap: 22px;
+    max-width: 1220px;
+    margin: 0 auto;
+}
+
+.tarjeta {
+    background: #ffffff;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #ece2cc;
+    box-shadow: 0 8px 24px rgba(28, 36, 52, 0.06);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.tarjeta:hover {
+    transform: translateY(-5px);
+    border-color: #d4af37;
+    box-shadow: 0 14px 30px rgba(197, 155, 39, 0.18);
+}
+
+.tarjeta img {
+    width: 100%;
+    height: 215px;
+    object-fit: contain;
+    padding: 8px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    background: #faf6ed;
+}
+
+.tarjeta .marca,
+.modal-detalles .marca {
+    color: #9e7716;
+    font-size: 0.76rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    display: block;
+}
+
+.tarjeta h3 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.28rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    line-height: 1.25;
+    color: #182235;
+}
+
+.tarjeta .precio {
+    font-size: 1.35rem;
+    color: #182235;
+    background: #fdf6e2;
+    border: 1px solid #f0dc9e;
+    border-radius: 10px;
+    padding: 6px 10px;
+    font-weight: 700;
+}
+
+.tarjeta .ver-detalle {
+    margin-top: 10px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #8c6a14;
+}
+
+/* Modal / Cuadro emergente */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(24, 34, 53, 0.62);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    z-index: 1000;
+}
+
+.modal-overlay.activo {
+    display: flex;
+    animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal-contenido {
+    background: #ffffff;
+    border: 1.5px solid #e6d6b0;
+    border-radius: 20px;
+    max-width: 720px;
+    width: 100%;
+    padding: 26px;
+    position: relative;
+    box-shadow: 0 24px 60px rgba(24, 34, 53, 0.25);
+    animation: slideUp 0.24s ease;
+}
+
+@keyframes slideUp {
+    from { transform: translateY(16px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.btn-cerrar {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid #e5d8b8;
+    background: #fdfaf4;
+    color: #182235;
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.btn-cerrar:hover {
+    background: #f3e6c5;
+    transform: scale(1.05);
+}
+
+.modal-cuerpo {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 24px;
+    align-items: center;
+}
+
+.modal-imagen-wrap img {
+    width: 100%;
+    height: 300px;
+    object-fit: contain;
+    padding: 12px;
+    border-radius: 14px;
+    border: 1px solid #ece2cc;
+    background: #faf6ed;
+}
+
+.modal-detalles h2 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: #182235;
+    line-height: 1.2;
+    margin-bottom: 12px;
+}
+
+.modal-detalles .precio {
+    display: inline-block;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #182235;
+    background: #fdf6e2;
+    border: 1px solid #eed691;
+    border-radius: 12px;
+    padding: 6px 16px;
+    margin-bottom: 16px;
+}
+
+.modal-ficha {
+    list-style: none;
+    border-top: 1px solid #f0e7d4;
+    border-bottom: 1px solid #f0e7d4;
+    padding: 12px 0;
+    margin-bottom: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.92rem;
+    color: #3a4559;
+}
+
+.badge-stock {
+    color: #187a3d;
+    font-weight: 600;
+}
+
+.modal-acciones {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.btn-whatsapp,
+.btn-info-wa {
+    display: block;
+    width: 100%;
+    padding: 12px 14px;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 11px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.btn-whatsapp {
+    background: #1ea952;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(30, 169, 82, 0.25);
+}
+
+.btn-whatsapp:hover {
+    background: #178c42;
+    transform: translateY(-1px);
+}
+
+.btn-info-wa {
+    background: #fdf6e2;
+    color: #7c5c0c;
+    border: 1.5px solid #d4af37;
+}
+
+.btn-info-wa:hover {
+    background: #f7e9c2;
+    transform: translateY(-1px);
+}
+
+@media (max-width: 640px) {
+    .modal-cuerpo {
+        grid-template-columns: 1fr;
+    }
+    .modal-imagen-wrap img {
+        height: 220px;
+    }
+}
